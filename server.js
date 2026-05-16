@@ -8,6 +8,9 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
 
+// ↓ この1行を追加します！
+app.use(express.static(path.join(__dirname)));
+
 // データベース初期化
 const db = new sqlite3.Database('./database.sqlite', (err) => {
     if (err) console.error('Database connection error:', err.message);
